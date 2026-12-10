@@ -27,7 +27,7 @@ body{background:var(--nero);color:var(--testo);font-family:"Inter",-apple-system
   font-weight:300;line-height:1.7;-webkit-font-smoothing:antialiased;overflow-x:hidden}
 img{max-width:100%;display:block}
 a{color:inherit}
-.wrap{max-width:1040px;margin:0 auto;padding:0 28px}
+.wrap{max-width:1180px;margin:0 auto;padding:0 28px}
 .stretto{max-width:720px;margin:0 auto}
 /* Titoli: grazie, leggeri, lettere larghe. L'eleganza sta nello spazio. */
 .display{font-family:"Cormorant Garamond",Georgia,serif;font-weight:300;line-height:1.12;letter-spacing:.005em}
@@ -105,6 +105,23 @@ a{color:inherit}
 .regalo p{color:var(--tenue);font-size:16.5px}
 .regalo p + p{margin-top:16px}
 @media (max-width:860px){.regalo{grid-template-columns:1fr;gap:34px}.regalo .scatola{order:-1}}
+
+/* ---- DUE COLONNE: foto da una parte, testo dall'altra ----
+   Da telefono resta tutto incolonnato (foto sopra, testo sotto).
+   Da 900px in su le sezioni si aprono su due colonne e si alternano:
+   .inverti sposta la foto a sinistra. */
+.doppia{display:grid;gap:40px;align-items:center;margin-top:44px}
+.doppia .lato-foto .foto,.doppia .lato-foto .scatola{margin-top:0;border:1px solid var(--linea);overflow:hidden}
+.doppia .lato-foto img{width:100%;display:block}
+.doppia .lato-testo .intro:first-child,.doppia .lato-testo p:first-child{margin-top:0}
+.doppia .testa{margin-bottom:26px}
+@media (min-width:900px){
+  .doppia{grid-template-columns:1fr 1fr;gap:72px}
+  .doppia.inverti .lato-foto{order:-1}
+  .doppia .lato-foto img{aspect-ratio:4/5;object-fit:cover}
+  .sezione{padding:116px 0}
+}
+@media (min-width:1300px){.doppia{gap:88px}}
 
 /* ---- I CINQUE ATTI ---- */
 .atti{margin-top:56px;border-top:1px solid var(--linea)}
@@ -211,6 +228,15 @@ a{color:inherit}
 .foot a:hover{color:var(--oro-chiaro)}
 @media (max-width:620px){.foot{flex-direction:column;align-items:flex-start;gap:12px;padding:30px 22px}}
 
+
+/* Allineamenti della sezione prenotazione quando sta nella colonna di destra.
+   Vanno in fondo al foglio: piu sopra verrebbero sovrascritte da .prenota. */
+@media (min-width:900px){
+  .prenota .testata{text-align:left;margin-bottom:30px}
+  .prenota .testata .filo{margin-left:0}
+  .book-tel{max-width:none;margin:0}
+  .doppia .menu-segreto{padding:46px 30px}
+}
 </style>
 
 <script type="text/javascript" src="https://embeds.iubenda.com/widgets/97822096-e054-4146-9989-b79928a6b141.js"></script>
@@ -261,19 +287,21 @@ src="https://www.facebook.com/tr?id=1752658912398511&ev=PageView&noscript=1"
 <!-- IL REGALO -->
 <section class="sezione">
   <div class="wrap">
-    <div class="stretto" style="text-align:center">
-      <span class="occhiello">Il regalo</span>
-      <h2 class="display">Una gift card da aprire sotto l'albero</h2>
-      <div class="filo"></div>
-    </div>
-    <div class="regalo">
-      <div class="testo">
+    <div class="doppia">
+      <div class="lato-testo">
+        <div class="testa">
+          <span class="occhiello">Il regalo</span>
+          <h2 class="display">Una gift card da aprire sotto l'albero</h2>
+          <div class="filo sx"></div>
+        </div>
         <p>Non è un buono qualunque: è una serata insieme. Gliela metti in mano a Natale, e la data resta segreta: quando chiami ti diciamo le tre serate possibili e scegliete quella che preferite.</p>
         <p>Dentro c'è la Cena Sensoriale: cinque assaggi a sorpresa, bendati, con le bevande comprese. Nessuna scadenza nascosta, nessuna sorpresa sul conto.</p>
         <p>La prepariamo noi, con il nome di chi la riceve. Ci chiami, ci dici per quante persone la vuoi, e la vieni a ritirare in ristorante.</p>
       </div>
-      <div class="scatola">
+      <div class="lato-foto">
+        <div class="scatola">
         <img src="gift-card.jpg" alt="Gift card nera e oro da 45 € dentro un pacco regalo rosso con il fiocco" loading="lazy">
+        </div>
       </div>
     </div>
     <div class="richiamo">
@@ -290,16 +318,24 @@ src="https://www.facebook.com/tr?id=1752658912398511&ev=PageView&noscript=1"
 
 <!-- COS'È -->
 <section class="sezione">
-  <div class="wrap stretto">
-    <span class="occhiello">Cos'è</span>
-    <h2 class="display">Una sera diversa<br>da tutte le altre</h2>
-    <div class="filo sx"></div>
-    <p class="intro">Ti siedi a tavola e non sai cosa mangerai. Le luci sono basse, la musica accompagna, e in alcuni momenti ti viene offerta una benda.</p>
-    <p class="intro">Da lì in poi contano solo i profumi, le consistenze e il gusto. Alla fine si scopre tutto: cosa hai mangiato, e in che ordine.</p>
-    <p class="intro">La carne resta la protagonista, come sempre da noi. Cambia il modo di incontrarla.</p>
-    <figure class="foto">
-      <img src="hero-cena-sensoriale.jpg" alt="Coppia bendata a cena a lume di candela, ognuno con un assaggio di carne sulla forchetta" loading="lazy">
-    </figure>
+  <div class="wrap">
+    <div class="doppia inverti">
+      <div class="lato-foto">
+        <figure class="foto">
+          <img src="hero-cena-sensoriale.jpg" alt="Coppia bendata a cena a lume di candela, ognuno con un assaggio di carne sulla forchetta" loading="lazy">
+        </figure>
+      </div>
+      <div class="lato-testo">
+        <div class="testa">
+          <span class="occhiello">Cos'è</span>
+          <h2 class="display">Una sera diversa<br>da tutte le altre</h2>
+          <div class="filo sx"></div>
+        </div>
+        <p class="intro">Ti siedi a tavola e non sai cosa mangerai. Le luci sono basse, la musica accompagna, e in alcuni momenti ti viene offerta una benda.</p>
+        <p class="intro">Da lì in poi contano solo i profumi, le consistenze e il gusto. Alla fine si scopre tutto: cosa hai mangiato, e in che ordine.</p>
+        <p class="intro">La carne resta la protagonista, come sempre da noi. Cambia il modo di incontrarla.</p>
+      </div>
+    </div>
   </div>
 </section>
 
@@ -322,12 +358,16 @@ src="https://www.facebook.com/tr?id=1752658912398511&ev=PageView&noscript=1"
 
 <!-- MENU -->
 <section class="sezione" style="padding-top:0">
-  <div class="wrap stretto">
-    <span class="occhiello">Il menu</span>
-    <h2 class="display">Menu</h2>
-    <div class="filo sx"></div>
-    <p class="intro">C'è, è già scritto, ed è pronto. Ma lo scoprirete a tavola, un assaggio alla volta.</p>
-    <div class="menu-segreto">
+  <div class="wrap">
+    <div class="doppia">
+      <div class="lato-testo">
+        <div class="testa">
+          <span class="occhiello">Il menu</span>
+          <h2 class="display">Menu</h2>
+          <div class="filo sx"></div>
+        </div>
+        <p class="intro" style="margin-bottom:34px">C'è, è già scritto, ed è pronto. Ma lo scoprirete a tavola, un assaggio alla volta.</p>
+        <div class="menu-segreto" style="margin-top:0">
       <div class="foglio" aria-hidden="true">
         <div class="voce"><b>Atto I</b><span>• • • • • • • • • • • • • • •</span></div>
         <div class="voce"><b>Atto II</b><span>• • • • • • • • • • • • •</span></div>
@@ -335,15 +375,19 @@ src="https://www.facebook.com/tr?id=1752658912398511&ev=PageView&noscript=1"
         <div class="voce"><b>Atto IV</b><span>• • • • • • • • • • • •</span></div>
         <div class="voce"><b>Atto V</b><span>• • • • • • • • • • • • • •</span></div>
       </div>
-      <div class="fascia"><b>Top Secret</b><span>Riservato solo ai partecipanti</span></div>
+        <div class="fascia"><b>Top Secret</b><span>Riservato solo ai partecipanti</span></div>
+        </div>
+      </div>
+      <div class="lato-foto">
+        <div class="foto foto-coppia">
+          <img src="assaggio-bendati.jpg" alt="Coppia bendata a tavola: lui le porge un assaggio di carne sulla forchetta, a lume di candela" loading="lazy">
+        </div>
+      </div>
     </div>
     <div class="richiamo">
       <p class="cta-desc">Regala una cena indimenticabile al tuo partner</p>
       <a class="btn pieno" href="tel:+393292031481">Chiama ora e ritira la gift card regalo</a>
       <p class="cifra">45 € a persona<span>Bevande incluse</span></p>
-    </div>
-    <div class="foto foto-coppia">
-      <img src="assaggio-bendati.jpg" alt="Coppia bendata a tavola: lui le porge un assaggio di carne sulla forchetta, a lume di candela" loading="lazy">
     </div>
   </div>
 </section>
@@ -391,10 +435,14 @@ src="https://www.facebook.com/tr?id=1752658912398511&ev=PageView&noscript=1"
 <!-- PRENOTAZIONE -->
 <section class="sezione prenota">
   <div class="wrap">
-    <div class="foto foto-sala" style="margin-top:0;margin-bottom:52px">
-      <img src="sala-bendati.jpg" alt="La sala del ristorante durante la cena sensoriale: più tavoli di ospiti bendati che ridono, brindano e si imboccano" loading="lazy">
-    </div>
-    <div class="testata stretto">
+    <div class="doppia inverti" style="margin-top:0">
+      <div class="lato-foto">
+        <div class="foto foto-sala">
+          <img src="sala-bendati.jpg" alt="La sala del ristorante durante la cena sensoriale: più tavoli di ospiti bendati che ridono, brindano e si imboccano" loading="lazy">
+        </div>
+      </div>
+      <div class="lato-testo">
+    <div class="testata">
       <span class="occhiello">Prenota</span>
       <h2 class="display">Il tuo posto a tavola</h2>
       <div class="filo"></div>
@@ -409,6 +457,8 @@ src="https://www.facebook.com/tr?id=1752658912398511&ev=PageView&noscript=1"
       <a class="btn pieno" href="tel:+393292031481">Chiama ora e ritira la gift card regalo</a>
       <p class="cifra">45 € a persona<span>Bevande incluse</span></p>
       <p class="orari">Tutti i giorni dalle 18:00 — ti diciamo subito le tre date segrete tra cui scegliere.</p>
+    </div>
+      </div>
     </div>
   </div>
 </section>
