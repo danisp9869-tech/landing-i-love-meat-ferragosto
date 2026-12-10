@@ -137,6 +137,7 @@ a{color:inherit}
 .richiamo .cifra span{display:block;margin-top:12px;font-family:"Inter",sans-serif;font-size:12px;
   letter-spacing:.24em;text-transform:uppercase;color:var(--tenue)}
 .richiamo .btn{max-width:100%;text-align:center;line-height:1.5}
+.cta-desc{margin:18px 0 0;font-size:14px;color:var(--tenue);line-height:1.6}
 
 /* ---- COME FUNZIONA ---- */
 .note{margin-top:46px;display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:1px;background:var(--linea)}
@@ -148,7 +149,12 @@ a{color:inherit}
 .prenota{background:var(--nero-2);border-top:1px solid var(--linea);border-bottom:1px solid var(--linea)}
 .prenota .testata{text-align:center;margin-bottom:44px}
 .prenota .testata p{color:var(--tenue);margin-top:18px;font-size:16px}
-.book-embed{max-width:560px;margin:0 auto}
+.book-tel{max-width:560px;margin:0 auto;text-align:center;padding:44px 28px;border:1px solid var(--linea);border-radius:var(--raggio);background:var(--carta)}
+.book-tel .etichetta{font-size:11px;letter-spacing:.26em;text-transform:uppercase;color:var(--tenue);margin:0}
+.book-tel .numero{display:block;margin:16px 0 28px;font-family:"Cormorant Garamond",Georgia,serif;font-size:clamp(30px,5.4vw,46px);line-height:1;color:var(--oro-chiaro);text-decoration:none}
+.book-tel .numero:hover{color:var(--oro)}
+.book-tel .btn{max-width:100%;text-align:center;line-height:1.5}
+.book-tel .orari{margin:22px 0 0;font-size:14px;color:var(--tenue)}
 
 /* ---- DOVE E QUANDO ---- */
 .dove{display:grid;grid-template-columns:1fr 1fr;gap:28px;align-items:start;margin-top:46px}
@@ -272,6 +278,10 @@ src="https://www.facebook.com/tr?id=1752658912398511&ev=PageView&noscript=1"
       </div>
       <div class="fascia"><b>Top Secret</b><span>Riservato solo ai partecipanti</span></div>
     </div>
+    <div class="richiamo">
+      <a class="btn pieno" href="tel:+393456881360">Chiama ora e ritira la gift card regalo</a>
+      <p class="cta-desc">Regala una cena indimenticabile al tuo partner</p>
+    </div>
   </div>
 </section>
 
@@ -295,6 +305,7 @@ src="https://www.facebook.com/tr?id=1752658912398511&ev=PageView&noscript=1"
     <div class="richiamo">
       <p class="cifra">45 € a persona<span>Bevande incluse</span></p>
       <a class="btn pieno" href="tel:+393456881360">Chiama ora e ritira la gift card regalo</a>
+      <p class="cta-desc">Regala una cena indimenticabile al tuo partner</p>
     </div>
   </div>
 </section>
@@ -321,51 +332,17 @@ src="https://www.facebook.com/tr?id=1752658912398511&ev=PageView&noscript=1"
       <span class="occhiello">Prenota</span>
       <h2 class="display">Il tuo posto a tavola</h2>
       <div class="filo"></div>
-      <p>Prenotazione obbligatoria. Scrivici allergie e intolleranze: le gestiamo prima della serata.</p>
+      <p>Prenotazione obbligatoria. Dicci al telefono allergie e intolleranze: le gestiamo prima della serata.</p>
     </div>
-    <!-- Prenotazioni gestite da Dinevo: il form qui dentro è loro, non nostro.
-         L'id "book" resta su questo contenitore perché tutti i bottoni della
-         pagina puntano a #book. Il riquadro si alza da solo: Dinevo manda
-         l'altezza con un postMessage e lo script qui sotto la applica. -->
-    <div id="book" class="book-embed">
-      <iframe
-        id="dinevo-booking"
-        src="https://api.dinevo.it/embed/r/est_e33a5577-5dea-4ff8-af37-250f70a276a0?promotion=promo_bc45731a-208a-4dc9-839a-88d1b5523921"
-        title="Prenota un tavolo"
-        height="900"
-        style="width: 100%; border: 0; border-radius: 22px; overflow: hidden"
-      ></iframe>
+    <!-- Prenotazioni al telefono: niente form, si chiama il ristorante.
+         L'id "book" resta qui perché i bottoni della pagina puntano a #book. -->
+    <div id="book" class="book-tel">
+      <p class="etichetta">Chiama il ristorante</p>
+      <a class="numero" href="tel:+393456881360">+39 345 688 1360</a>
+      <a class="btn pieno" href="tel:+393456881360">Chiama ora e ritira la gift card regalo</a>
+      <p class="cta-desc">Regala una cena indimenticabile al tuo partner</p>
+      <p class="orari">Tutti i giorni dalle 18:00 — ti diciamo subito le date disponibili.</p>
     </div>
-    <script>
-      // Altezza: Dinevo la comunica dall'interno del riquadro e noi la applichiamo.
-      window.addEventListener('message', function (event) {
-        if (!event.data || event.data.type !== 'dinevo:booking-height') return;
-        var frame = document.getElementById('dinevo-booking');
-        if (!frame) return;
-        var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-        if (!reduce) frame.style.transition = 'height 0.2s ease';
-        frame.style.height = event.data.height + 'px';
-      });
-      // Conversione per Meta: la prenotazione avviene dentro il riquadro, che il
-      // pixel non può vedere. Dinevo avvisa a prenotazione confermata e qui si
-      // registra l'evento. Il controllo su event.source evita che un'altra
-      // pagina possa fingere la conferma.
-      if (typeof window.fbq === 'function') {
-        window.addEventListener('message', function (event) {
-          if (!event.data || event.data.type !== 'dinevo:booking-confirmed') return;
-          var frame = document.getElementById('dinevo-booking');
-          if (!frame || event.source !== frame.contentWindow) return;
-          // Prenotazione confermata: è l'unico momento in cui parte una conversione.
-          // La campagna ottimizza su Lead; Contact e Schedule restano per lo storico.
-          // Lo stesso eventID permette a Meta di scartare i doppioni browser/server.
-          var id = 'pren-' + Date.now() + '-' + Math.random().toString(36).slice(2, 8);
-          window.fbq('track', 'Lead', {}, { eventID: id });
-          window.fbq('track', 'Contact', {}, { eventID: id });
-          window.fbq('track', 'Schedule', {}, { eventID: id });
-          window.fbq('track', 'Purchase', { value: 0, currency: 'EUR' }, { eventID: id });
-        });
-      }
-    </script>
   </div>
 </section>
 
