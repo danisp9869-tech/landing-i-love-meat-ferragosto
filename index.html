@@ -143,6 +143,26 @@ a{color:inherit}
 .richiamo .btn{max-width:100%;text-align:center;line-height:1.5}
 .cta-desc{margin:0 0 22px;font-size:14px;color:var(--tenue);line-height:1.6}
 
+/* ---- SEZIONI CHIARE ----
+   Alternanza con il nero: le sezioni piu lunghe da leggere stanno su un
+   avorio caldo. Non e bianco puro: su una pagina nera e oro stonerebbe.
+   Si ridefiniscono le variabili dentro la sezione, cosi tutti i componenti
+   gia scritti (fili, bordi, elenchi, note) si adattano da soli. */
+.chiara{--testo:#1a1813;--tenue:#6d6559;--linea:#e2dacb;--nero:#f6f1e8;
+  --oro-chiaro:#8a6c2a;
+  background:#f6f1e8;color:var(--testo)}
+.chiara .occhiello{color:#8a6c2a}
+.chiara .filo{background:#8a6c2a;opacity:.6}
+.chiara .btn{border-color:#8a6c2a;color:#6f5520}
+.chiara .btn.pieno{background:#c9a24a;color:#16130c;border-color:#c9a24a}
+.chiara .btn.pieno:hover{background:#b8912f}
+.chiara .btn:hover{background:#8a6c2a;color:#f6f1e8}
+.chiara .incluso li::before{background:#8a6c2a}
+.chiara .atto .numero{color:#8a6c2a;opacity:1}
+.chiara .note div{background:#f6f1e8}
+.chiara .note h4{color:#2a2318}
+.chiara .cifra{color:#6f5520}
+
 /* ---- COME FUNZIONA ---- */
 .note{margin-top:46px;display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:1px;background:var(--linea)}
 .note div{background:var(--nero);padding:30px 26px}
@@ -249,7 +269,7 @@ src="https://www.facebook.com/tr?id=1752658912398511&ev=PageView&noscript=1"
 </section>
 
 <!-- I CINQUE ATTI -->
-<section class="sezione" style="padding-top:0">
+<section class="sezione chiara">
   <div class="wrap stretto">
     <span class="occhiello">Il percorso</span>
     <h2 class="display">Cinque atti</h2>
@@ -294,7 +314,7 @@ src="https://www.facebook.com/tr?id=1752658912398511&ev=PageView&noscript=1"
 </section>
 
 <!-- COSA È COMPRESO -->
-<section class="sezione" style="padding-top:0">
+<section class="sezione chiara">
   <div class="wrap stretto">
     <span class="occhiello">45 € a persona</span>
     <h2 class="display">Cosa è compreso</h2>
@@ -319,7 +339,7 @@ src="https://www.facebook.com/tr?id=1752658912398511&ev=PageView&noscript=1"
 </section>
 
 <!-- COME FUNZIONA -->
-<section class="sezione" style="padding-top:0">
+<section class="sezione chiara">
   <div class="wrap stretto">
     <span class="occhiello">Buono a sapersi</span>
     <h2 class="display">Come funziona</h2>
