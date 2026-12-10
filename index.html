@@ -96,6 +96,16 @@ a{color:inherit}
 .foto-sala img{aspect-ratio:4/3;object-position:50% 50%}
 @media (max-width:700px){.foto-sala img{aspect-ratio:4/5}}
 
+/* ---- IL REGALO ----
+   Sotto l'apertura: la gift card con la foto accanto al testo.
+   Su telefono la foto va sopra, cosi si capisce subito di cosa si parla. */
+.regalo{display:grid;grid-template-columns:1fr 1fr;gap:54px;align-items:center;margin-top:46px}
+.regalo .scatola{border:1px solid var(--linea);overflow:hidden}
+.regalo .scatola img{width:100%;aspect-ratio:1/1;object-fit:cover}
+.regalo p{color:var(--tenue);font-size:16.5px}
+.regalo p + p{margin-top:16px}
+@media (max-width:860px){.regalo{grid-template-columns:1fr;gap:34px}.regalo .scatola{order:-1}}
+
 /* ---- I CINQUE ATTI ---- */
 .atti{margin-top:56px;border-top:1px solid var(--linea)}
 .atto{display:grid;grid-template-columns:92px 1fr;gap:26px;align-items:baseline;
@@ -248,6 +258,31 @@ src="https://www.facebook.com/tr?id=1752658912398511&ev=PageView&noscript=1"
   </div>
 </header>
 
+<!-- IL REGALO -->
+<section class="sezione">
+  <div class="wrap">
+    <div class="stretto" style="text-align:center">
+      <span class="occhiello">Il regalo</span>
+      <h2 class="display">Una gift card da aprire sotto l'albero</h2>
+      <div class="filo"></div>
+    </div>
+    <div class="regalo">
+      <div class="testo">
+        <p>Non è un buono qualunque: è una serata insieme. Gliela metti in mano a Natale, e la data la scegliete voi quando volete.</p>
+        <p>Dentro c'è la Cena Sensoriale: cinque assaggi a sorpresa, bendati, con le bevande comprese. Nessuna scadenza nascosta, nessuna sorpresa sul conto.</p>
+        <p>La prepariamo noi, con il nome di chi la riceve. Ci chiami, ci dici per quante persone la vuoi, e la vieni a ritirare in ristorante.</p>
+      </div>
+      <div class="scatola">
+        <img src="gift-card.jpg" alt="Gift card nera e oro da 45 € dentro un pacco regalo rosso con il fiocco" loading="lazy">
+      </div>
+    </div>
+    <div class="richiamo">
+      <p class="cta-desc">Regala una cena indimenticabile al tuo partner</p>
+      <a class="btn pieno" href="tel:+393292031481">Chiama ora e ritira la gift card regalo</a>
+      <p class="cifra">45 € a persona<span>Bevande incluse</span></p>
+    </div>
+  </div>
+</section>
 <!-- FRASE -->
 <section class="citazione">
   <div class="wrap"><p>«Il gusto non ha bisogno degli occhi.»</p></div>
