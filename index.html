@@ -216,8 +216,18 @@ a{color:inherit}
 .righe .riga.evidenza{background:rgba(201,162,74,.07)}
 .righe .riga.evidenza span:first-child{color:var(--oro-chiaro)}
 .righe a{color:var(--oro-chiaro);text-decoration:none}
-.mappa{border:1px solid var(--linea);min-height:290px;background:#101014}
-.mappa iframe{width:100%;height:100%;min-height:290px;border:0;display:block;filter:grayscale(1) contrast(.9) brightness(.85)}
+/* Riquadro della mappa: non e un iframe ma un collegamento, cosi si vede
+   anche prima che l'utente accetti i cookie. */
+.mappa{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;
+  text-align:center;text-decoration:none;color:var(--testo);
+  border:1px solid var(--linea);min-height:290px;height:100%;padding:36px 24px;
+  background:radial-gradient(circle at 50% 38%,rgba(201,162,74,.12),transparent 62%),#101014;
+  transition:border-color .25s,background .25s}
+.mappa:hover{border-color:var(--oro);background:radial-gradient(circle at 50% 38%,rgba(201,162,74,.2),transparent 62%),#131318}
+.mappa .spillo{color:var(--oro)}
+.mappa .indirizzo{font-family:"Cormorant Garamond",Georgia,serif;font-size:26px;line-height:1.3}
+.mappa .apri{font-size:11.5px;letter-spacing:.24em;text-transform:uppercase;color:var(--oro-chiaro);
+  border-bottom:1px solid rgba(201,162,74,.5);padding-bottom:4px}
 @media (max-width:760px){.dove{grid-template-columns:1fr}}
 
 /* ---- PIEDE ---- */
@@ -478,9 +488,18 @@ src="https://www.facebook.com/tr?id=1752658912398511&ev=PageView&noscript=1"
         <div class="riga addr"><span>Indirizzo</span><a href="https://www.google.com/maps/search/?api=1&query=Largo+II+Giugno+2+Pianezza+TO" target="_blank" rel="noopener">Largo II Giugno 2, Pianezza (TO)</a></div>
         <div class="riga"><span>Telefono</span><a href="tel:+393292031481">+39 329 203 1481</a></div>
       </div>
-      <div class="mappa">
-        <iframe src="https://www.google.com/maps?q=Largo%20II%20Giugno%202%20Pianezza%20TO&output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade" title="Mappa I Love Meat Pianezza"></iframe>
-      </div>
+      <!-- Niente iframe di Google: iubenda lo blocca finché non si accettano i
+           cookie e il riquadro resta vuoto. Questo blocco si vede sempre e
+           apre la mappa in una scheda nuova. -->
+      <a class="mappa" href="https://www.google.com/maps/search/?api=1&query=Largo+II+Giugno+2+Pianezza+TO" target="_blank" rel="noopener">
+        <span class="spillo" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="1.3">
+            <path d="M12 21s7-6.2 7-11a7 7 0 1 0-14 0c0 4.8 7 11 7 11z"></path><circle cx="12" cy="10" r="2.6"></circle>
+          </svg>
+        </span>
+        <span class="indirizzo">Largo II Giugno 2<br>Pianezza (TO)</span>
+        <span class="apri">Apri su Google Maps</span>
+      </a>
     </div>
   </div>
 </section>
