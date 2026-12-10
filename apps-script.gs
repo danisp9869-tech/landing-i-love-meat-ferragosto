@@ -20,7 +20,7 @@ var RESTAURANT_EMAIL = 'Ilovemeatprenotazioni@gmail.com';
 var MITTENTE_ALIAS = '';
 // Dati mostrati al cliente nell'email di conferma
 var RESTAURANT_NOME     = 'I Love Meat';
-var RESTAURANT_TEL      = '+39 345 688 1360';
+var RESTAURANT_TEL      = '+39 329 203 1481';
 var RESTAURANT_INDIRIZZO = 'Largo II Giugno 2, Pianezza (TO)';
 var RESTAURANT_MAPS     = 'https://www.google.com/maps/search/?api=1&query=Largo+II+Giugno+2+Pianezza+TO';
 
