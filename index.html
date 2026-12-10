@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Cena Sensoriale — The Blind Experience | I Love Meat Pianezza</title>
-<meta name="description" content="Una cena che non si guarda: cinque assaggi a sorpresa, alcuni bendati, luci basse e musica. 60 € a persona, bevande incluse. Posti limitati, solo su prenotazione. I Love Meat, Pianezza (TO).">
+<meta name="description" content="Una cena che non si guarda: cinque assaggi a sorpresa, alcuni bendati, luci basse e musica. 45 € a persona, bevande incluse. Posti limitati, solo su prenotazione. I Love Meat, Pianezza (TO).">
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400;1,600;1,700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 
 <style>
 /* I Love Meat — Cena Sensoriale "The Blind Experience".
@@ -42,6 +42,7 @@ a{color:inherit}
   cursor:pointer;text-decoration:none;transition:background .25s,color .25s}
 .btn:hover{background:var(--oro);color:#0a0a0d}
 .btn.pieno{background:var(--oro);color:#0a0a0d}
+.hero .btn{max-width:100%;text-align:center;line-height:1.5}
 .btn.pieno:hover{background:var(--oro-chiaro)}
 .sezione{padding:96px 0}
 .sezione h2{font-size:clamp(34px,5.6vw,62px);margin:14px 0 0}
@@ -61,14 +62,16 @@ a{color:inherit}
 .hero{position:relative;overflow:hidden;min-height:100svh;display:flex;align-items:center;justify-content:center;
   text-align:center;padding:120px 0 70px}
 /* La foto resta sullo sfondo, molto scura: la scena è buia per scelta, non per caso. */
-.hero-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:58% 50%;
-  filter:brightness(.3) saturate(.75) contrast(1.05);z-index:0}
+.hero-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 26%;
+  filter:brightness(.62) saturate(1) contrast(1.02);z-index:0}
 .hero::before{content:"";position:absolute;inset:0;z-index:1;
-  background:radial-gradient(ellipse at 50% 42%,rgba(7,7,10,.22),rgba(7,7,10,.86) 62%,#07070a 97%)}
+  background:linear-gradient(180deg,rgba(7,7,10,.62),rgba(7,7,10,.34) 26%,rgba(7,7,10,.72) 56%,rgba(7,7,10,.93) 86%,#07070a 100%)}
 .hero-inner{position:relative;z-index:2}
-.hero h1{font-size:clamp(52px,11vw,124px);margin:22px 0 0}
-.hero h1 em{font-style:italic;color:var(--oro-chiaro)}
-.hero .sottotitolo{color:#d9d2c7;font-size:clamp(17px,2.2vw,20px);max-width:36ch;margin:30px auto 0;font-weight:300}
+/* Titolo di apertura in grassetto: deve pesare piu del resto della pagina,
+   che resta leggero. Il corsivo usa lo stesso peso, caricato apposta. */
+.hero h1{font-size:clamp(34px,6.6vw,74px);margin:22px 0 0;font-weight:700;letter-spacing:.002em}
+.hero h1 em{font-style:italic;font-weight:700;color:var(--oro-chiaro)}
+.hero .sottotitolo{color:#d9d2c7;font-size:clamp(17px,2.2vw,20px);max-width:42ch;margin:28px auto 0;font-weight:300}
 .hero .prezzo{margin-top:40px;font-family:"Cormorant Garamond",Georgia,serif;font-size:clamp(30px,4.6vw,46px);
   color:var(--oro-chiaro);line-height:1}
 .hero .prezzo span{display:block;margin-top:12px;font-family:"Inter",sans-serif;font-size:12px;
@@ -83,6 +86,12 @@ a{color:inherit}
   font-size:clamp(26px,4.4vw,44px);color:var(--oro-chiaro);line-height:1.25}
 @media (max-width:700px){.citazione{padding:62px 0}}
 
+/* Foto a corredo del testo: stesso filo sottile delle altre cornici, taglio
+   largo sui due volti. Niente angoli tondi: qui tutto e squadrato e sobrio. */
+.foto{margin-top:48px;border:1px solid var(--linea);overflow:hidden}
+.foto img{width:100%;aspect-ratio:3/2;object-fit:cover;object-position:50% 28%;filter:brightness(.92) saturate(1.02)}
+@media (max-width:700px){.foto img{aspect-ratio:4/3}}
+
 /* ---- I CINQUE ATTI ---- */
 .atti{margin-top:56px;border-top:1px solid var(--linea)}
 .atto{display:grid;grid-template-columns:92px 1fr;gap:26px;align-items:baseline;
@@ -92,11 +101,42 @@ a{color:inherit}
 .atto p{color:var(--tenue);font-size:16px;max-width:52ch}
 @media (max-width:700px){.atto{grid-template-columns:52px 1fr;gap:16px;padding:24px 0}.atto .numero{font-size:26px}.atto h3{font-size:22px}}
 
+/* ---- MENU SEGRETO ----
+   Il menu si vede ma non si legge: sfocato, con una fascia rossa sopra.
+   Le voci sotto NON sono i piatti veri: nel codice della pagina sarebbero
+   leggibili da chiunque, e il menu deve restare segreto fino alla serata. */
+.menu-segreto{position:relative;margin-top:46px;border:1px solid var(--linea);
+  background:linear-gradient(180deg,#131318,#0b0b0f);padding:52px 34px;overflow:hidden}
+.menu-segreto .foglio{filter:blur(6px);opacity:.75;user-select:none;text-align:center}
+.menu-segreto .voce{padding:16px 0;border-bottom:1px solid rgba(255,255,255,.07)}
+.menu-segreto .voce:last-child{border-bottom:none}
+.menu-segreto .voce b{display:block;font-family:"Cormorant Garamond",Georgia,serif;
+  font-weight:400;font-size:23px;color:var(--oro-chiaro);margin-bottom:4px}
+.menu-segreto .voce span{color:var(--tenue);font-size:15.5px}
+/* la fascia: attraversa tutta la card, leggermente inclinata */
+.fascia{position:absolute;left:-12%;right:-12%;top:50%;transform:translateY(-50%) rotate(-7deg);
+  background:#a81019;border-top:1px solid rgba(255,255,255,.18);border-bottom:1px solid rgba(0,0,0,.3);
+  padding:14px 0;text-align:center;box-shadow:0 14px 40px rgba(0,0,0,.5)}
+.fascia b{display:block;font-size:clamp(22px,5.4vw,34px);font-weight:700;letter-spacing:.3em;
+  text-transform:uppercase;color:#fff;line-height:1}
+.fascia span{display:block;margin-top:6px;font-size:11.5px;letter-spacing:.2em;
+  text-transform:uppercase;color:rgba(255,255,255,.85)}
+@media (max-width:700px){.menu-segreto{padding:44px 20px}.fascia{letter-spacing:.2em}}
+
 /* ---- COSA È COMPRESO ---- */
 .incluso{display:grid;grid-template-columns:1fr 1fr;gap:0 48px;margin-top:46px}
 .incluso li{list-style:none;padding:16px 0 16px 30px;border-bottom:1px solid var(--linea);position:relative;font-size:16px}
 .incluso li::before{content:"";position:absolute;left:0;top:26px;width:12px;height:1px;background:var(--oro)}
 @media (max-width:700px){.incluso{grid-template-columns:1fr;gap:0}}
+
+/* Richiamo a fondo sezione: ripete prezzo e bottone dove si e appena finito di
+   leggere cosa si riceve, senza dover tornare in cima. */
+.richiamo{margin-top:52px;padding-top:40px;border-top:1px solid var(--linea);text-align:center}
+.richiamo .cifra{font-family:"Cormorant Garamond",Georgia,serif;font-size:clamp(30px,4.6vw,44px);
+  color:var(--oro-chiaro);line-height:1;margin-bottom:28px}
+.richiamo .cifra span{display:block;margin-top:12px;font-family:"Inter",sans-serif;font-size:12px;
+  letter-spacing:.24em;text-transform:uppercase;color:var(--tenue)}
+.richiamo .btn{max-width:100%;text-align:center;line-height:1.5}
 
 /* ---- COME FUNZIONA ---- */
 .note{margin-top:46px;display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:1px;background:var(--linea)}
@@ -168,14 +208,13 @@ src="https://www.facebook.com/tr?id=1752658912398511&ev=PageView&noscript=1"
 
 <!-- APERTURA -->
 <header class="hero">
-  <img class="hero-bg" src="hero.jpg" alt="Tavola in penombra con una luce calda da I Love Meat" onerror="this.style.display='none'">
+  <img class="hero-bg" src="hero-cena-sensoriale.jpg" alt="Coppia bendata a tavola, a lume di candela, con un piatto di carne e due calici di vino rosso" onerror="this.style.display='none'">
   <div class="wrap hero-inner">
-    <span class="occhiello">The Blind Experience</span>
-    <h1 class="display">Cena<br><em>Sensoriale</em></h1>
-    <p class="sottotitolo">Una cena che non si guarda. Non sai cosa arriva nel piatto: lo scopri con il naso, con le mani, con il gusto.</p>
-    <p class="prezzo">60 € a persona<span>Bevande incluse</span></p>
-    <div class="azioni"><a class="btn pieno" href="#book">Prenota il tuo posto</a></div>
-    <p class="posti">Posti limitati · solo su prenotazione</p>
+    <h1 class="display">Non sai cosa regalare<br>al tuo partner <em>per Natale?</em></h1>
+    <p class="sottotitolo">Regala una cena indimenticabile, bendata, al ritmo di sapori e profumi: un'esperienza divertente e piccante da condividere.</p>
+    <p class="prezzo">45 € a persona<span>Bevande incluse</span></p>
+    <div class="azioni"><a class="btn pieno" href="tel:+393456881360">Chiama ora e ritira la gift card regalo</a></div>
+    <p class="posti">30 posti disponibili · solo su prenotazione</p>
   </div>
 </header>
 
@@ -193,6 +232,9 @@ src="https://www.facebook.com/tr?id=1752658912398511&ev=PageView&noscript=1"
     <p class="intro">Ti siedi a tavola e non sai cosa mangerai. Le luci sono basse, la musica accompagna, e in alcuni momenti ti viene offerta una benda.</p>
     <p class="intro">Da lì in poi contano solo i profumi, le consistenze e il gusto. Alla fine si scopre tutto: cosa hai mangiato, e in che ordine.</p>
     <p class="intro">La carne resta la protagonista, come sempre da noi. Cambia il modo di incontrarla.</p>
+    <figure class="foto">
+      <img src="hero-cena-sensoriale.jpg" alt="Coppia bendata a cena a lume di candela, ognuno con un assaggio di carne sulla forchetta" loading="lazy">
+    </figure>
   </div>
 </section>
 
@@ -213,10 +255,30 @@ src="https://www.facebook.com/tr?id=1752658912398511&ev=PageView&noscript=1"
   </div>
 </section>
 
+<!-- MENU -->
+<section class="sezione" style="padding-top:0">
+  <div class="wrap stretto">
+    <span class="occhiello">Il menu</span>
+    <h2 class="display">Menu</h2>
+    <div class="filo sx"></div>
+    <p class="intro">C'è, è già scritto, ed è pronto. Ma lo scoprirete a tavola, un assaggio alla volta.</p>
+    <div class="menu-segreto">
+      <div class="foglio" aria-hidden="true">
+        <div class="voce"><b>Atto I</b><span>• • • • • • • • • • • • • • •</span></div>
+        <div class="voce"><b>Atto II</b><span>• • • • • • • • • • • • •</span></div>
+        <div class="voce"><b>Atto III</b><span>• • • • • • • • • • • • • • • •</span></div>
+        <div class="voce"><b>Atto IV</b><span>• • • • • • • • • • • •</span></div>
+        <div class="voce"><b>Atto V</b><span>• • • • • • • • • • • • • •</span></div>
+      </div>
+      <div class="fascia"><b>Top Secret</b><span>Riservato solo ai partecipanti</span></div>
+    </div>
+  </div>
+</section>
+
 <!-- COSA È COMPRESO -->
 <section class="sezione" style="padding-top:0">
   <div class="wrap stretto">
-    <span class="occhiello">60 € a persona</span>
+    <span class="occhiello">45 € a persona</span>
     <h2 class="display">Cosa è compreso</h2>
     <div class="filo sx"></div>
     <ul class="incluso">
@@ -230,6 +292,10 @@ src="https://www.facebook.com/tr?id=1752658912398511&ev=PageView&noscript=1"
       <li>La benda, personale, se vuoi usarla</li>
     </ul>
     <p class="intro">Le bevande comprese sono queste. C'è anche un percorso senza alcol, basta dircelo quando prenoti.</p>
+    <div class="richiamo">
+      <p class="cifra">45 € a persona<span>Bevande incluse</span></p>
+      <a class="btn pieno" href="tel:+393456881360">Chiama ora e ritira la gift card regalo</a>
+    </div>
   </div>
 </section>
 
