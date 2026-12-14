@@ -521,6 +521,20 @@ src="https://www.facebook.com/tr?id=1752658912398511&ev=PageView&noscript=1"
   aggiorna();
   window.addEventListener("scroll", aggiorna, {passive:true});
 })();
+
+/* Pixel: la campagna Secret Dinner ottimizza sull'evento LEAD.
+   Qui non c'è un modulo: il contatto è la chiamata, quindi il Lead parte
+   quando si tocca un qualsiasi bottone/numero "tel:" (una volta per visita). */
+(function () {
+  var inviato = false;
+  document.querySelectorAll('a[href^="tel:"]').forEach(function (a) {
+    a.addEventListener("click", function () {
+      if (inviato || typeof fbq !== "function") return;
+      inviato = true;
+      fbq("track", "Lead", {content_name: "Secret Dinner", method: "chiamata"});
+    });
+  });
+})();
 </script>
 </body>
 </html>
